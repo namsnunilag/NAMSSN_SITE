@@ -4,10 +4,10 @@
 export const siteAnnouncements = [
   {
     id: 7,
-    message: 'The 2026/2027 First Semester resumes Monday, October 19, 2026. Hostel registration also opens Monday.',
+    message: 'NAMSSN merch is in stock! T-shirts are ₦8,000 (M, L, XL, XXL) and caps are ₦4,000. Get yours today.',
     type: 'info',
-    href: '',
-    linkText: '',
+    href: '/merchandise',
+    linkText: 'Order Now',
     active: true,
   },
   {

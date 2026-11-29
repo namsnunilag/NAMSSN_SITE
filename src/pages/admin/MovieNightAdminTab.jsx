@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Check, CheckCircle2, Clock3, Download, ExternalLink, Eye, RefreshCw, Search,
+  Check, CheckCircle2, Clock3, Download, ExternalLink, Eye, RefreshCw, Search, Trash2,
   Ticket, Users, X, XCircle,
 } from 'lucide-react'
 
@@ -175,6 +175,32 @@ export default function MovieNightAdminTab({ request }) {
       await refresh()
     } catch (actionError) {
       setError(actionError.message || 'Payment could not be declined.')
+    } finally {
+      setAction('')
+    }
+  }
+
+  async function deleteOrder() {
+    if (!selected) return
+    const ticketCount = selected.ticket_count
+    const confirmed = window.confirm(
+      `Permanently delete order ${selected.order_ref} and its ${ticketCount} associated ticket${ticketCount === 1 ? '' : 's'}? This cannot be undone.`,
+    )
+    if (!confirmed) return
+
+    setAction('delete')
+    setError('')
+    try {
+      const result = await apiCall({
+        method: 'POST',
+        body: { action: 'delete-order', orderId: selected.id },
+      })
+      setSelected(null)
+      setDeclineReason('')
+      noticeAfter(result.warning || `Order ${selected.order_ref} and its tickets were deleted.`)
+      await refresh()
+    } catch (actionError) {
+      setError(actionError.message || 'The order could not be deleted.')
     } finally {
       setAction('')
     }
@@ -452,6 +478,10 @@ export default function MovieNightAdminTab({ request }) {
                 ) : selected.decline_reason ? (
                   <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-200"><strong>Decline reason</strong><p className="mt-1">{selected.decline_reason}</p></div>
                 ) : null}
+                <button onClick={() => void deleteOrder()} disabled={Boolean(action)} className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/30 px-4 py-3 text-sm font-bold text-red-200 hover:bg-red-500/10 disabled:cursor-wait disabled:opacity-50">
+                  <Trash2 size={16} />
+                  {action === 'delete' ? 'Deleting order...' : 'Delete order and tickets'}
+                </button>
               </div>
               <div className="min-h-72 overflow-hidden rounded-xl border border-white/10 bg-[#0b1220]">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">

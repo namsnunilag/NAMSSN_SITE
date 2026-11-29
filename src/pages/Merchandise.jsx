@@ -5,10 +5,21 @@ import { merchandise } from '../data/merchandise'
 
 function MerchCard({ item }) {
   const [imgFailed, setImgFailed] = useState(false)
+  const [size, setSize] = useState('')
+  const [quantity, setQuantity] = useState('1')
 
-  const orderMessage = `Hi NAMSSN UNILAG! I'm interested in ordering:\n*${item.name}* — ${item.price}${item.sizes?.length ? '\nSize: ___' : ''}\n\nPlease let me know availability. Thanks!`
-  const whatsappLink = `https://wa.me/2349082595866?text=${encodeURIComponent(orderMessage)}`
-  const mailLink    = `mailto:namsnunilag9@gmail.com?subject=Merchandise Order — ${item.name}&body=${encodeURIComponent(orderMessage)}`
+  const parsedQuantity = Number(quantity)
+  const validQuantity = Number.isInteger(parsedQuantity) && parsedQuantity > 0
+  const canOrder = item.available && validQuantity && (!item.sizes?.length || size)
+  const orderMessage = [
+    'Hi NAMSSN UNILAG! I would like to place a merch order:',
+    `*${item.name}* — ${item.price}`,
+    ...(item.sizes?.length ? [`Size: ${size}`] : []),
+    `Quantity: ${validQuantity ? parsedQuantity : ''}`,
+    '',
+    'Please confirm availability, payment, and pickup/delivery details. Thanks!',
+  ].join('\n')
+  const whatsappLink = `https://wa.me/2349049283953?text=${encodeURIComponent(orderMessage)}`
 
   return (
     <div className={`reveal bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border transition-all duration-200 flex flex-col ${
@@ -59,14 +70,51 @@ function MerchCard({ item }) {
         )}
 
         {item.available && (
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold py-2 rounded-xl transition-colors"
-          >
-            <MessageCircle size={14} /> Order Now
-          </a>
+          <div className="mt-4 space-y-3">
+            {item.sizes?.length > 0 && (
+              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-300">
+                Choose size
+                <select
+                  value={size}
+                  onChange={event => setSize(event.target.value)}
+                  className="mt-1.5 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                >
+                  <option value="">Select a size</option>
+                  {item.sizes.map(itemSize => <option key={itemSize} value={itemSize}>{itemSize}</option>)}
+                </select>
+              </label>
+            )}
+            <label className="block text-xs font-semibold text-gray-600 dark:text-gray-300">
+              Quantity
+              <input
+                type="number"
+                min="1"
+                step="1"
+                inputMode="numeric"
+                value={quantity}
+                onChange={event => setQuantity(event.target.value)}
+                className="mt-1.5 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              />
+            </label>
+            {canOrder ? (
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-green-500 py-2 text-sm font-semibold text-white transition-colors hover:bg-green-600"
+              >
+                <MessageCircle size={14} /> Order on WhatsApp
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-green-500 py-2 text-sm font-semibold text-white opacity-50"
+              >
+                <MessageCircle size={14} /> {validQuantity ? 'Choose a size to order' : 'Enter a valid quantity'}
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>
@@ -98,7 +146,7 @@ export default function Merchandise() {
       <div className="bg-brand-orange/10 border-b border-brand-orange/20">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2 text-sm text-brand-blueDark dark:text-gray-200">
           <ShoppingCart size={16} className="text-brand-orange shrink-0" />
-          <span>All current merchandise is out of stock. Availability will be updated when items return.</span>
+          <span>NAMSSN T-shirts and caps are in stock and ready to order. Tap “Order Now” to message us on WhatsApp.</span>
         </div>
       </div>
 
