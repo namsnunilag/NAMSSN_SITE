@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "optimize:newsletters": "node scripts/optimize-newsletters.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
@@ -23,6 +24,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "autoprefixer": "^10.6.1",
     "postcss": "^8.5.31",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
     "vite": "^8.3.4"
   }
