@@ -1,114 +1,110 @@
-import { useState, useEffect } from 'react'
-import { X, Newspaper, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { ImageOff, Newspaper } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
 import { archivedNewsletters, newsletters } from '../data/newsletters'
+import { normalizeIssue } from '../components/newsletter/issues'
+import NewsletterImage from '../components/newsletter/NewsletterImage'
+import NewsletterReader from '../components/newsletter/NewsletterReader'
 
-// Lightbox for a single newsletter — flips through its pages (images)
-function Lightbox({ newsletter, onClose }) {
-  const [page, setPage] = useState(0)
-  const pages = newsletter.images
-  const total = pages.length
-  const isMulti = total > 1
+// Card covers are cropped previews, at most ~360px wide in the 3-column grid.
+// On phones the slot is deliberately under-reported (60vw instead of ~92vw):
+// 3x screens then get the 828px variant (still > 2x sharp) instead of the
+// full-size page, which is only needed in the reader.
+const CARD_SIZES = '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 60vw'
 
-  const prev = () => setPage(p => (p - 1 + total) % total)
-  const next = () => setPage(p => (p + 1) % total)
+const currentIssues = newsletters.map(issue => normalizeIssue(issue))
+const archivedIssues = archivedNewsletters.map(issue => normalizeIssue(issue, '2025-26-'))
+const allIssues = [...currentIssues, ...archivedIssues]
 
-  // Keyboard navigation: ArrowLeft/Right to flip pages, Escape to close
-  useEffect(() => {
-    const onKey = e => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return
-      if (e.key === 'Escape') { onClose(); return }
-      if (!isMulti) return
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); prev() }
-      if (e.key === 'ArrowRight') { e.preventDefault(); next() }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [isMulti, onClose]) // eslint-disable-line react-hooks/exhaustive-deps
+const pageCount = n => `${n} ${n === 1 ? 'page' : 'pages'}`
+
+function IssueCard({ issue, onOpen, showDescription = false }) {
+  const [coverFailed, setCoverFailed] = useState(false)
+  const total = issue.pages.length
+  const cover = issue.pages[0]
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
-      onClick={onClose}
+    <button
+      type="button"
+      onClick={() => onOpen(issue)}
+      className="reveal group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-700 hover:border-brand-blue/20 transition-all duration-200 hover:-translate-y-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
     >
-      <div
-        className="relative max-w-4xl w-full flex flex-col"
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Close */}
-        <button
-          onClick={onClose}
-          className="absolute -top-10 right-0 text-white/70 hover:text-white p-1"
-          aria-label="Close"
-        >
-          <X size={24} />
-        </button>
-
-        {/* Image + nav arrows together so arrows overlay the image */}
-        <div className="relative flex items-center justify-center max-h-[80vh] overflow-hidden rounded-xl bg-black">
-          <img
-            src={pages[page]}
-            alt={`${newsletter.title} — ${isMulti ? (page === 0 ? 'Front' : 'Back') : 'Page 1'}`}
-            className="max-h-[80vh] max-w-full object-contain"
+      {/* Cover: the first page, cropped */}
+      <div className="h-64 bg-brand-blue/10 overflow-hidden relative">
+        {cover && !coverFailed ? (
+          <NewsletterImage
+            page={cover}
+            sizes={CARD_SIZES}
+            alt=""
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            style={issue.imagePosition ? { objectPosition: issue.imagePosition } : undefined}
+            onError={() => setCoverFailed(true)}
           />
-
-          {/* Page navigation — only shown when front + back exist */}
-          {isMulti && (
-            <>
-              <button
-                onClick={e => { e.stopPropagation(); prev() }}
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-brand-orange text-white p-2 rounded-full transition-colors"
-                aria-label="Previous page"
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <button
-                onClick={e => { e.stopPropagation(); next() }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-brand-orange text-white p-2 rounded-full transition-colors"
-                aria-label="Next page"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </>
-          )}
-        </div>
-
-        {/* Caption + page indicator */}
-        <div className="mt-3 text-center text-white">
-          <p className="font-semibold">{newsletter.title}</p>
-          <p className="text-white/60 text-sm">
-            {newsletter.week} · {newsletter.date}
-            {isMulti && (
-              <span className="ml-2 text-brand-orange font-semibold">
-                {page === 0 ? '(Front)' : '(Back)'}
-              </span>
-            )}
-          </p>
-        </div>
-
-        {/* Dot indicators */}
-        {isMulti && (
-          <div className="flex justify-center gap-2 mt-3">
-            {pages.map((_, i) => (
-              <button
-                key={i}
-                onClick={e => { e.stopPropagation(); setPage(i) }}
-                className={`h-2 rounded-full transition-all duration-200 ${
-                  i === page ? 'w-6 bg-brand-orange' : 'w-2 bg-white/30 hover:bg-white/50'
-                }`}
-                aria-label={i === 0 ? 'Front' : 'Back'}
-              />
-            ))}
+        ) : (
+          <div className="flex h-full items-center justify-center text-brand-blue/40">
+            <ImageOff size={32} aria-hidden="true" />
           </div>
         )}
+        {total > 1 && (
+          <span className="absolute top-3 right-3 bg-brand-orange text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+            {pageCount(total)}
+          </span>
+        )}
       </div>
-    </div>
+
+      <div className="p-5">
+        <span className="text-xs font-semibold text-brand-orange uppercase tracking-wider">{issue.week}</span>
+        <h3 className="font-bold text-brand-blueDark dark:text-white mt-1 mb-1 group-hover:text-brand-blue transition-colors">
+          {issue.title}
+        </h3>
+        <p className="text-gray-400 dark:text-gray-500 text-xs mb-2">{issue.date}</p>
+        {showDescription && issue.description && (
+          <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed line-clamp-2">{issue.description}</p>
+        )}
+        <p className="mt-3 text-brand-orange text-sm font-semibold group-hover:underline">
+          Read issue ({pageCount(total)}) →
+        </p>
+      </div>
+    </button>
   )
 }
 
 export default function Newsletter() {
   usePageTitle('Newsletter', 'Read the official NAMSSN UNILAG newsletter — covering events, academic updates, student achievements, and news from the mathematical sciences community at UNILAG.')
-  const [open, setOpen] = useState(null) // the newsletter object currently open
+
+  // The open issue and page live in the URL (?issue=vol-3-no-5&page=2), so an
+  // issue can be linked to directly and the phone's Back gesture closes the
+  // reader instead of leaving the newsletter page.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [archiveOpen, setArchiveOpen] = useState(false)
+
+  const openSlug = searchParams.get('issue')
+  const openIssue = openSlug ? allIssues.find(issue => issue.slug === openSlug && issue.pages.length) : null
+  const requestedPage = Number.parseInt(searchParams.get('page') ?? '1', 10)
+  const pageIndex = openIssue
+    ? Math.min(Math.max((Number.isFinite(requestedPage) ? requestedPage : 1) - 1, 0), openIssue.pages.length - 1)
+    : 0
+
+  const openReader = issue => setSearchParams({ issue: issue.slug }, { state: { newsletterReader: true } })
+
+  const closeReader = useCallback(() => {
+    // Opened from this page: step back in history so Back/Forward stay tidy.
+    // Opened from a shared link: just drop the query string.
+    if (location.state?.newsletterReader) navigate(-1)
+    else setSearchParams({}, { replace: true })
+  }, [location.state, navigate, setSearchParams])
+
+  const changePage = useCallback(
+    index => {
+      if (!openIssue) return
+      const params = index > 0 ? { issue: openIssue.slug, page: String(index + 1) } : { issue: openIssue.slug }
+      setSearchParams(params, { replace: true, state: location.state })
+    },
+    [location.state, openIssue, setSearchParams],
+  )
 
   return (
     <div>
@@ -125,7 +121,7 @@ export default function Newsletter() {
       <section className="py-16 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-4">
 
-          {newsletters.length === 0 ? (
+          {currentIssues.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-center">
               <div className="w-20 h-20 rounded-full bg-brand-blue/10 flex items-center justify-center mb-4">
                 <Newspaper size={36} className="text-brand-blue/40" />
@@ -137,99 +133,37 @@ export default function Newsletter() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
-              {newsletters.map((item) => {
-                const isMulti = item.images.length > 1
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setOpen(item)}
-                    className="reveal group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-700 hover:border-brand-blue/20 transition-all duration-200 hover:-translate-y-1 text-left"
-                  >
-                    {/* Thumbnail — always the front image */}
-                    <div className="h-64 bg-brand-blue/10 overflow-hidden relative">
-                      <img
-                        src={item.images[0]}
-                        alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
-                        loading="lazy"
-                        onError={e => { e.currentTarget.style.display = 'none' }}
-                      />
-                      {/* Front + back badge */}
-                      {isMulti && (
-                        <span className="absolute top-3 right-3 bg-brand-orange text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
-                          Front & Back
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Info */}
-                    <div className="p-5">
-                      <span className="text-xs font-semibold text-brand-orange uppercase tracking-wider">
-                        {item.week}
-                      </span>
-                      <h3 className="font-bold text-brand-blueDark dark:text-white mt-1 mb-1 group-hover:text-brand-blue transition-colors">
-                        {item.title}
-                      </h3>
-                      <p className="text-gray-400 dark:text-gray-500 text-xs mb-2">{item.date}</p>
-                      {item.description && (
-                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed line-clamp-2">{item.description}</p>
-                      )}
-                      <p className="mt-3 text-brand-orange text-sm font-semibold group-hover:underline">
-                        {isMulti ? 'View Full Issue (2 pages) →' : 'View Full Issue →'}
-                      </p>
-                    </div>
-                  </button>
-                )
-              })}
+              {currentIssues.map(issue => (
+                <IssueCard key={issue.slug} issue={issue} onOpen={openReader} showDescription />
+              ))}
             </div>
           )}
 
           <details className="mt-12 border-t border-gray-200 dark:border-gray-700 pt-6">
             <summary className="cursor-pointer text-lg font-bold text-brand-blueDark dark:text-white">Past Newsletters</summary>
-            <details className="mt-4 ml-4">
+            <details className="mt-4 ml-4" onToggle={e => setArchiveOpen(e.currentTarget.open)}>
               <summary className="cursor-pointer font-semibold text-gray-600 dark:text-gray-300">2025/2026 Session</summary>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 stagger">
-                {archivedNewsletters.map((item) => {
-                  const isMulti = item.images.length > 1
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => setOpen(item)}
-                      className="reveal group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 dark:border-gray-700 hover:border-brand-blue/20 transition-all duration-200 hover:-translate-y-1 text-left"
-                    >
-                      <div className="h-64 bg-brand-blue/10 overflow-hidden relative">
-                        <img
-                          src={item.images[0]}
-                          alt={item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
-                          loading="lazy"
-                          onError={e => { e.currentTarget.style.display = 'none' }}
-                        />
-                        {isMulti && (
-                          <span className="absolute top-3 right-3 bg-brand-orange text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
-                            Front &amp; Back
-                          </span>
-                        )}
-                      </div>
-                      <div className="p-5">
-                        <span className="text-xs font-semibold text-brand-orange uppercase tracking-wider">{item.week}</span>
-                        <h3 className="font-bold text-brand-blueDark dark:text-white mt-1 mb-1">{item.title}</h3>
-                        <p className="text-gray-400 dark:text-gray-500 text-xs mb-2">{item.date}</p>
-                        <p className="mt-3 text-brand-orange text-sm font-semibold">{isMulti ? 'View Full Issue (2 pages) →' : 'View Full Issue →'}</p>
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
+              {/* Only rendered once opened, so closed archives download nothing. */}
+              {archiveOpen && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 stagger">
+                  {archivedIssues.map(issue => (
+                    <IssueCard key={issue.slug} issue={issue} onOpen={openReader} />
+                  ))}
+                </div>
+              )}
             </details>
           </details>
         </div>
       </section>
 
-      {open && (
-        <Lightbox newsletter={open} onClose={() => setOpen(null)} />
+      {openIssue && (
+        <NewsletterReader
+          key={openIssue.slug}
+          issue={openIssue}
+          pageIndex={pageIndex}
+          onPageChange={changePage}
+          onClose={closeReader}
+        />
       )}
     </div>
   )

@@ -1,11 +1,19 @@
 // ── Newsletter data ──────────────────────────────────────────────────────────
 // To add a new newsletter:
-//  1. Drop the image(s) in public/images/newsletters/
-//  2. Add an entry below (newest first)
+//  1. Drop the page image(s) in public/images/newsletters/
+//  2. Add an entry to `newsletters` below (newest first, next unused `id`)
+//  3. Run `pnpm optimize:newsletters` to generate the responsive WebP
+//     versions and update src/data/newsletterImages.json. Commit both.
 //
-// `images` is always an array:
-//   Front only:    images: ['/images/newsletters/week2.jpg']
-//   Front + back:  images: ['/images/newsletters/week1-front.jpg', '/images/newsletters/week1-back.jpg']
+// `images` lists the pages in reading order. Any number of pages works:
+//   One page:     images: ['/images/newsletters/week2.jpg']
+//   Many pages:   images: ['/images/newsletters/p1.jpg', '/images/newsletters/p2.jpg', ...]
+// A page can also be an object to give it a custom label in the reader:
+//   images: [{ src: '/images/newsletters/p1.jpg', label: 'Cover' }, ...]
+// Otherwise pages are labelled "Page 1", "Page 2", ...
+//
+// `imagePosition` (optional) is the CSS object-position used to crop the
+// cover thumbnail on the archive card, e.g. 'center top' or 'center 25%'.
 
 export const archivedNewsletters = [
   {
@@ -78,6 +86,30 @@ export const archivedNewsletters = [
 ]
 
 export const newsletters = [
+  {
+    id: 6,
+    title: 'Show Your NAMSSN Pride!',
+    week: 'Vol 3, No. 6',
+    date: 'November 30, 2026',
+    images: [
+      '/images/newsletters/NAMSSN VOL 03, No. 06, Page 01(1080x1431.23) Monday 30 November 2026_Front_Page.png',
+      '/images/newsletters/NAMSSN VOL 03, No. 06, Page 02(1080x1519) Monday 30 November 2026_Back_Page.png',
+    ],
+    imagePosition: 'center 25%',
+    description: 'NAMSSN UNILAG merch is now available, plus the Airtel Africa Foundation Tech Scholarship 2026 (deadline December 7), how old fashion trends come back, active recall study tips, and the Fun Corner.',
+  },
+  {
+    id: 5,
+    title: 'Welcome to the Mathematics Family: 2026/2027 Freshers Screening Begins!',
+    week: 'Vol 3, No. 5',
+    date: 'November 23, 2026',
+    images: [
+      '/images/newsletters/NAMSSN VOL 03, No. 05, Page 01(1080x1350) Monday 23rd November 2026_Front_Page.png',
+      '/images/newsletters/NAMSSN_VOL03_No05_Page02_2026-11-23.png',
+    ],
+    imagePosition: 'center 25%',
+    description: 'This edition covers the start of UNILAG’s 2026/2027 freshers screening, Art of Technology Lagos 8.0, the story of who invented exams, mathematics outside the classroom, and the Fun Corner.',
+  },
   {
     id: 4,
     title: 'Who Said Mathematicians Only Know How to Solve Problems?',
