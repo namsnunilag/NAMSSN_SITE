@@ -10,7 +10,7 @@ export const pastEvents = [
     time: 'TBA',
     location: 'University of Lagos',
     category: 'Competition',
-    image: '/images/events/decagon5.jpg',
+    image: '/images/events/decagon5.webp',
     shortDescription: 'The Ultimate Calculus Competition — 4 phases, 50+ competitors, 200+ audience, ₦340,000 in prizes.',
     fullDescription: `Decagon 5.0 is NAMSSN UNILAG's flagship annual calculus competition, now in its fifth edition. Running across May and June 2026, it is a multi-phase event that brings together the brightest mathematical minds from across the university.\n\nThe competition features four distinct phases — a 20-Day Calculus Challenge open to all, an exclusive Mini Conference, a multi-stage Main Competition, and a Grand Finale before an open audience of 200+ students, faculty, and delegates.\n\nFor enquiries, contact:\n+234 816 533 6309 | +234 903 449 5638`,
     highlights: [
@@ -95,7 +95,7 @@ export const pastEvents = [
     time: 'Completed',
     location: 'Google Meet',
     category: 'Training',
-    image: '/images/events/techmatics.jpg',
+    image: '/images/events/techmatics.webp',
     shortDescription: 'A four-week bootcamp exploring mathematical applications and the role of mathematics in tech careers.',
     fullDescription: `Techmatics Bootcamp was a four-week training programme introducing undergraduates to mathematical applications and technology careers. The programme covered computational thinking, mathematical computing, digital productivity and AI, and career pathways for mathematics.\n\nThe programme has concluded.`,
     highlights: [

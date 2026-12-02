@@ -3,22 +3,22 @@ import { Images, X } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
 
 const photos = [
-  { src: '/images/gallery/events/crowd.jpg', title: 'Event Highlights', category: 'Events & Activities' },
-  { src: '/images/gallery/events/deans.jpg', title: "Dean's Games", category: 'Events & Activities' },
-  { src: '/images/gallery/events/dec.jpg', title: 'Decagon 5.0', category: 'Events & Activities' },
-  { src: '/images/gallery/events/fo.jpg', title: "Freshers' Orientation", category: 'Events & Activities' },
-  { src: '/images/gallery/events/ind.jpg', title: 'Inauguration', category: 'Events & Activities' },
-  { src: '/images/gallery/events/lasu.jpg', title: 'LASU Visit', category: 'Events & Activities' },
-  { src: '/images/gallery/events/signout.jpg', title: 'Sign Out', category: 'Events & Activities' },
-  { src: '/images/gallery/events/SYM.jpg', title: 'Symposium', category: 'Events & Activities' },
-  { src: '/images/gallery/events/synergist.jpg', title: 'Synergist', category: 'Events & Activities' },
-  { src: '/images/gallery/events/tem.png', title: 'TEM', category: 'Events & Activities' },
-  { src: '/images/gallery/events/WID.png', title: 'WID', category: 'Events & Activities' },
-  { src: '/images/gallery/hod-games/HOD.jpg', title: 'HOD Games', category: 'HOD Games' },
+  { src: '/images/gallery/events/crowd.webp', title: 'Event Highlights', category: 'Events & Activities' },
+  { src: '/images/gallery/events/deans.webp', title: "Dean's Games", category: 'Events & Activities' },
+  { src: '/images/gallery/events/dec.webp', title: 'Decagon 5.0', category: 'Events & Activities' },
+  { src: '/images/gallery/events/fo.webp', title: "Freshers' Orientation", category: 'Events & Activities' },
+  { src: '/images/gallery/events/ind.webp', title: 'Inauguration', category: 'Events & Activities' },
+  { src: '/images/gallery/events/lasu.webp', title: 'LASU Visit', category: 'Events & Activities' },
+  { src: '/images/gallery/events/signout.webp', title: 'Sign Out', category: 'Events & Activities' },
+  { src: '/images/gallery/events/SYM.webp', title: 'Symposium', category: 'Events & Activities' },
+  { src: '/images/gallery/events/synergist.webp', title: 'Synergist', category: 'Events & Activities' },
+  { src: '/images/gallery/events/tem.webp', title: 'TEM', category: 'Events & Activities' },
+  { src: '/images/gallery/events/WID.webp', title: 'WID', category: 'Events & Activities' },
+  { src: '/images/gallery/hod-games/HOD.webp', title: 'HOD Games', category: 'HOD Games' },
   ...Array.from({ length: 18 }, (_, index) => {
     const number = String(index + 2).padStart(2, '0')
     return {
-      src: `/images/gallery/press-conference/pc${number}.jpg`,
+      src: `/images/gallery/press-conference/pc${number}.webp`,
       title: `Press Conference ${index + 1}`,
       category: 'Press Conference',
     }
@@ -91,7 +91,7 @@ export default function Gallery() {
             >
               <div className="aspect-[4/3] overflow-hidden rounded-lg bg-white/5">
                 <img
-                  src={photo.src}
+                  src={photo.src.replace(/.webp$/, '-thumb.webp')}
                   alt={photo.title}
                   loading={index < 8 ? 'eager' : 'lazy'}
                   decoding="async"

@@ -76,7 +76,7 @@ export default function Navbar({ onToggleDark, isDark }) {
           <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             {!logoFailed ? (
               <img
-                src="/logo.png"
+                src="/logo-192.png"
                 alt="NAMSSN logo"
                 className="h-10 w-10 object-contain rounded-full"
                 onError={() => setLogoFailed(true)}

@@ -239,14 +239,14 @@ export default function DeansGamesJersey() {
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02] aspect-[4/5]">
             <img
-              src={view === 'front' ? '/images/jersey/jersey-front.png' : '/images/jersey/jersey-back.png'}
+              src={view === 'front' ? '/images/jersey/jersey-front.webp' : '/images/jersey/jersey-back.webp'}
               alt={`Jersey ${view}`}
               className="w-full h-full object-cover scale-110"
             />
           </div>
           <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02]">
             <img
-              src={view === 'front' ? '/images/jersey/jersey-model-front.png' : '/images/jersey/jersey-model-back.png'}
+              src={view === 'front' ? '/images/jersey/jersey-model-front.webp' : '/images/jersey/jersey-model-back.webp'}
               alt={`Jersey ${view} on model`}
               className="w-full object-cover"
             />

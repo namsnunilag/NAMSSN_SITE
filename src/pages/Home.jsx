@@ -6,10 +6,10 @@ import { ArrowRight, Trophy, Users, BookOpen, Star, Zap, Heart, Globe, Graduatio
 // ── Hero slideshow images ───────────────────────────────────────────────────
 // Drop your images in public/images/hero/ and list them here
 const SLIDES = [
-  { src: '/images/executives/NAMSSN EXCOS - 26/EXCOS.png',  caption: 'NAMSSN UNILAG Executives 2026/2027' },
-  { src: '/images/hero/past_excos/ind.jpg',   caption: 'INAUGURATION TO OFFICE' },
-  { src: '/images/hero/past_excos/HOD.jpg',   caption: 'HOD GAMES' },
-  { src: '/images/hero/past_excos/deans.jpg', caption: "Dean's Games 2026" },
+  { src: '/images/executives/NAMSSN EXCOS - 26/EXCOS.webp',  caption: 'NAMSSN UNILAG Executives 2026/2027' },
+  { src: '/images/hero/past_excos/ind.webp',   caption: 'INAUGURATION TO OFFICE' },
+  { src: '/images/hero/past_excos/HOD.webp',   caption: 'HOD GAMES' },
+  { src: '/images/hero/past_excos/deans.webp', caption: "Dean's Games 2026" },
 ]
 
 // ── Floating math symbols ───────────────────────────────────────────────────
@@ -138,7 +138,7 @@ export default function Home() {
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
           {/* Logo */}
           <img
-            src="/logo.png"
+            src="/logo-192.png"
             alt="NAMSSN Logo"
             className="hero-anim hero-anim-1 w-24 h-24 object-contain mb-5 drop-shadow-2xl"
             onError={e => { e.currentTarget.style.display = 'none' }}
@@ -267,11 +267,11 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="reveal from-left w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-brand-blue/10">
               <img
-                src="/images/executives/NAMSSN EXCOS - 26/EXCOS.png"
+                src="/images/executives/NAMSSN EXCOS - 26/EXCOS.webp"
                 alt="NAMSSN UNILAG"
                 className="w-full h-full object-cover object-center"
-                loading="eager"
-                decoding="sync"
+                loading="lazy"
+                decoding="async"
                 onError={e => { e.currentTarget.style.display = 'none' }}
               />
             </div>
