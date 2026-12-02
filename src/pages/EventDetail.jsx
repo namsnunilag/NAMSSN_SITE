@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { findEvent, registrationStatusConfig } from '../data/events'
 import usePageTitle from '../hooks/usePageTitle'
+import { retryWithOriginal } from '../utils/imageFallback'
 
 // ── Countdown hook ────────────────────────────────────────────────────────────
 function useCountdown(targetDateStr) {
@@ -112,7 +113,7 @@ function HeroImage({ src, alt }) {
       <span className="text-white/20 text-9xl font-black">∑</span>
     </div>
   )
-  return <img src={src} alt={alt} className="w-full h-full object-cover" onError={() => setFailed(true)} />
+  return <img src={src} alt={alt} className="w-full h-full object-cover" onError={e => { if (!retryWithOriginal(e)) setFailed(true) }} />
 }
 
 // ── Decagon-themed countdown (dark) ───────────────────────────────────────────

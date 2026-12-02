@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Images, X } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
+import { retryWithOriginal } from '../utils/imageFallback'
 
 const photos = [
   { src: '/images/gallery/events/crowd.webp', title: 'Event Highlights', category: 'Events & Activities' },
   { src: '/images/gallery/events/deans.webp', title: "Dean's Games", category: 'Events & Activities' },
   { src: '/images/gallery/events/dec.webp', title: 'Decagon 5.0', category: 'Events & Activities' },
   { src: '/images/gallery/events/fo.webp', title: "Freshers' Orientation", category: 'Events & Activities' },
-  { src: '/images/gallery/events/ind.webp', title: 'Inauguration', category: 'Events & Activities' },
+  { src: '/images/gallery/events/ind.jpg', title: 'Inauguration', category: 'Events & Activities' },
   { src: '/images/gallery/events/lasu.webp', title: 'LASU Visit', category: 'Events & Activities' },
   { src: '/images/gallery/events/signout.webp', title: 'Sign Out', category: 'Events & Activities' },
-  { src: '/images/gallery/events/SYM.webp', title: 'Symposium', category: 'Events & Activities' },
+  { src: '/images/gallery/events/SYM.jpg', title: 'Symposium', category: 'Events & Activities' },
   { src: '/images/gallery/events/synergist.webp', title: 'Synergist', category: 'Events & Activities' },
   { src: '/images/gallery/events/tem.webp', title: 'TEM', category: 'Events & Activities' },
   { src: '/images/gallery/events/WID.webp', title: 'WID', category: 'Events & Activities' },
@@ -18,7 +19,7 @@ const photos = [
   ...Array.from({ length: 18 }, (_, index) => {
     const number = String(index + 2).padStart(2, '0')
     return {
-      src: `/images/gallery/press-conference/pc${number}.webp`,
+      src: `/images/gallery/press-conference/pc${number}.jpg`,
       title: `Press Conference ${index + 1}`,
       category: 'Press Conference',
     }
@@ -91,10 +92,11 @@ export default function Gallery() {
             >
               <div className="aspect-[4/3] overflow-hidden rounded-lg bg-white/5">
                 <img
-                  src={photo.src.replace(/.webp$/, '-thumb.webp')}
+                  src={photo.src.replace(/\.(webp|jpe?g|png)$/i, '-thumb.webp')}
                   alt={photo.title}
                   loading={index < 8 ? 'eager' : 'lazy'}
                   decoding="async"
+                  onError={retryWithOriginal}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>
@@ -128,6 +130,7 @@ export default function Gallery() {
               src={activePhoto.src}
               alt={activePhoto.title}
               className="max-h-[82vh] max-w-full object-contain mx-auto"
+              onError={retryWithOriginal}
             />
             <figcaption className="text-center text-white text-sm mt-3">{activePhoto.title}</figcaption>
           </figure>

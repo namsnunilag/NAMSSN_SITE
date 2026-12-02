@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { NavLink, Link, useNavigate } from 'react-router-dom'
 import { Menu, X, ChevronDown, Moon, Sun } from 'lucide-react'
+import { retryWithOriginal } from '../utils/imageFallback'
 
 const links = [
   { to: '/',        label: 'Home' },
@@ -79,7 +80,7 @@ export default function Navbar({ onToggleDark, isDark }) {
                 src="/logo-192.png"
                 alt="NAMSSN logo"
                 className="h-10 w-10 object-contain rounded-full"
-                onError={() => setLogoFailed(true)}
+                onError={e => { if (!retryWithOriginal(e)) setLogoFailed(true) }}
               />
             ) : (
               <div className="h-10 w-10 rounded-full bg-brand-orange flex items-center justify-center text-white font-bold text-xs">

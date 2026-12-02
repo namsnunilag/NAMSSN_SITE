@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle'
+import { retryWithOriginal } from '../utils/imageFallback'
 import { ArrowRight, Trophy, Users, BookOpen, Star, Zap, Heart, Globe, GraduationCap } from 'lucide-react'
 
 // ── Hero slideshow images ───────────────────────────────────────────────────
 // Drop your images in public/images/hero/ and list them here
 const SLIDES = [
   { src: '/images/executives/NAMSSN EXCOS - 26/EXCOS.webp',  caption: 'NAMSSN UNILAG Executives 2026/2027' },
-  { src: '/images/hero/past_excos/ind.webp',   caption: 'INAUGURATION TO OFFICE' },
+  { src: '/images/hero/past_excos/ind.jpg',   caption: 'INAUGURATION TO OFFICE' },
   { src: '/images/hero/past_excos/HOD.webp',   caption: 'HOD GAMES' },
   { src: '/images/hero/past_excos/deans.webp', caption: "Dean's Games 2026" },
 ]
@@ -93,7 +94,7 @@ export default function Home() {
               src={s.src}
               alt={s.caption}
               className="w-full h-full object-cover"
-              onError={e => { e.currentTarget.style.display = 'none' }}
+              onError={e => { if (!retryWithOriginal(e)) e.currentTarget.style.display = 'none' }}
             />
             <div className="absolute inset-0 bg-brand-blueDark/65" />
           </div>
@@ -141,7 +142,7 @@ export default function Home() {
             src="/logo-192.png"
             alt="NAMSSN Logo"
             className="hero-anim hero-anim-1 w-24 h-24 object-contain mb-5 drop-shadow-2xl"
-            onError={e => { e.currentTarget.style.display = 'none' }}
+            onError={e => { if (!retryWithOriginal(e)) e.currentTarget.style.display = 'none' }}
           />
 
           <p className="hero-anim hero-anim-2 text-brand-blueLight text-xs sm:text-sm font-semibold tracking-widest uppercase mb-3">
@@ -272,7 +273,7 @@ export default function Home() {
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
                 decoding="async"
-                onError={e => { e.currentTarget.style.display = 'none' }}
+                onError={e => { if (!retryWithOriginal(e)) e.currentTarget.style.display = 'none' }}
               />
             </div>
             <div className="reveal from-right">

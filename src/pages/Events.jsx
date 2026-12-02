@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Calendar, MapPin, Clock, ArrowRight } from 'lucide-react'
 import { upcomingEvents, pastEvents, registrationStatusConfig } from '../data/events'
 import usePageTitle from '../hooks/usePageTitle'
+import { retryWithOriginal } from '../utils/imageFallback'
 
 const pastEventSessions = [...new Set(pastEvents.map(event => event.session || '2025/2026 Session'))]
 
@@ -31,7 +32,7 @@ function EventCard({ event }) {
             src={event.image}
             alt={event.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy"
-            onError={() => setImgFailed(true)}
+            onError={e => { if (!retryWithOriginal(e)) setImgFailed(true) }}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
