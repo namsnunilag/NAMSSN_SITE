@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { handleApiError, HttpError, requireMethod, sendJson } from '../lib/movieNight.js'
+import { handleApiError, HttpError, requireMethod, sendJson } from '../lib/apiHelpers.js'
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || ''
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || ''

@@ -22,42 +22,6 @@
   force = true
 
 [[redirects]]
-  from = "/api/movie-night/capacity"
-  to = "/.netlify/functions/movie-night-capacity"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/movie-night/receipt-upload"
-  to = "/.netlify/functions/movie-night-receipt-upload"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/movie-night/orders"
-  to = "/.netlify/functions/movie-night-orders"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/movie-night/status"
-  to = "/.netlify/functions/movie-night-status"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/movie-night/ticket-qr"
-  to = "/.netlify/functions/movie-night-ticket-qr"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/api/movie-night/admin"
-  to = "/.netlify/functions/movie-night-admin"
-  status = 200
-  force = true
-
-[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
