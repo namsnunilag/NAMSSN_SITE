@@ -1,15 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle'
+import { retryWithOriginal } from '../utils/imageFallback'
 import { ArrowRight, Trophy, Users, BookOpen, Star, Zap, Heart, Globe, GraduationCap } from 'lucide-react'
 
 // ── Hero slideshow images ───────────────────────────────────────────────────
 // Drop your images in public/images/hero/ and list them here
 const SLIDES = [
-  { src: '/images/executives/NAMSSN EXCOS - 26/EXCOS.png',  caption: 'NAMSSN UNILAG Executives 2026/2027' },
+  { src: '/images/executives/NAMSSN EXCOS - 26/EXCOS.webp',  caption: 'NAMSSN UNILAG Executives 2026/2027' },
   { src: '/images/hero/past_excos/ind.jpg',   caption: 'INAUGURATION TO OFFICE' },
-  { src: '/images/hero/past_excos/HOD.jpg',   caption: 'HOD GAMES' },
-  { src: '/images/hero/past_excos/deans.jpg', caption: "Dean's Games 2026" },
+  { src: '/images/hero/past_excos/HOD.webp',   caption: 'HOD GAMES' },
+  { src: '/images/hero/past_excos/deans.webp', caption: "Dean's Games 2026" },
 ]
 
 // ── Floating math symbols ───────────────────────────────────────────────────
@@ -93,7 +94,7 @@ export default function Home() {
               src={s.src}
               alt={s.caption}
               className="w-full h-full object-cover"
-              onError={e => { e.currentTarget.style.display = 'none' }}
+              onError={e => { if (!retryWithOriginal(e)) e.currentTarget.style.display = 'none' }}
             />
             <div className="absolute inset-0 bg-brand-blueDark/65" />
           </div>
@@ -138,10 +139,10 @@ export default function Home() {
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
           {/* Logo */}
           <img
-            src="/logo.png"
+            src="/logo-192.png"
             alt="NAMSSN Logo"
             className="hero-anim hero-anim-1 w-24 h-24 object-contain mb-5 drop-shadow-2xl"
-            onError={e => { e.currentTarget.style.display = 'none' }}
+            onError={e => { if (!retryWithOriginal(e)) e.currentTarget.style.display = 'none' }}
           />
 
           <p className="hero-anim hero-anim-2 text-brand-blueLight text-xs sm:text-sm font-semibold tracking-widest uppercase mb-3">
@@ -267,12 +268,12 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="reveal from-left w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-brand-blue/10">
               <img
-                src="/images/executives/NAMSSN EXCOS - 26/EXCOS.png"
+                src="/images/executives/NAMSSN EXCOS - 26/EXCOS.webp"
                 alt="NAMSSN UNILAG"
                 className="w-full h-full object-cover object-center"
-                loading="eager"
-                decoding="sync"
-                onError={e => { e.currentTarget.style.display = 'none' }}
+                loading="lazy"
+                decoding="async"
+                onError={e => { if (!retryWithOriginal(e)) e.currentTarget.style.display = 'none' }}
               />
             </div>
             <div className="reveal from-right">

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Target, Eye, Heart, Award } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
+import { retryWithOriginal } from '../utils/imageFallback'
 
 function AboutImage() {
   const [failed, setFailed] = useState(false)
@@ -13,12 +14,12 @@ function AboutImage() {
   }
   return (
     <img
-      src="/images/executives/NAMSSN EXCOS - 26/EXCOS.png"
+      src="/images/executives/NAMSSN EXCOS - 26/EXCOS.webp"
       alt="NAMSSN UNILAG Executive team"
       className="w-full h-full object-cover object-center rounded-2xl shadow-xl"
       loading="eager"
       decoding="sync"
-      onError={() => setFailed(true)}
+      onError={e => { if (!retryWithOriginal(e)) setFailed(true) }}
     />
   )
 }

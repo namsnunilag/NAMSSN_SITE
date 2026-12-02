@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ShoppingBag, ShoppingCart, MessageCircle } from 'lucide-react'
 import usePageTitle from '../hooks/usePageTitle'
+import { retryWithOriginal } from '../utils/imageFallback'
 import { merchandise } from '../data/merchandise'
 
 function MerchCard({ item }) {
@@ -34,7 +35,7 @@ function MerchCard({ item }) {
             src={item.image}
             alt={item.name}
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy"
-            onError={() => setImgFailed(true)}
+            onError={e => { if (!retryWithOriginal(e)) setImgFailed(true) }}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">

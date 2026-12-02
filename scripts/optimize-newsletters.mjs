@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import sharp from 'sharp'
+import { encodeWebp } from './lib/webp-quality.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC_DIR = join(ROOT, 'public')
@@ -22,8 +23,8 @@ const MANIFEST = join(ROOT, 'src', 'data', 'newsletterImages.json')
 // Candidate widths. Each page gets every width below its own width, plus its
 // own width as the largest variant (pages are never upscaled).
 const WIDTHS = [480, 828, 1080, 1600, 2160]
-// Text-heavy pages: keep quality high enough that small body text stays crisp.
-const WEBP = { quality: 84, effort: 6, smartSubsample: true }
+// Text-heavy pages: each variant is encoded at the lowest quality that still
+// matches the original (lib/webp-quality.mjs), so small body text stays crisp.
 
 const force = process.argv.includes('--force')
 
@@ -70,7 +71,7 @@ for (const src of [...pagePaths].sort()) {
     const out = join(OUT_DIR, name)
     const stale = !existsSync(out) || statSync(out).mtimeMs < srcStat.mtimeMs
     if (force || stale) {
-      await sharp(file).resize({ width: w, withoutEnlargement: true }).webp(WEBP).toFile(out)
+      writeFileSync(out, (await encodeWebp(file, w)).buffer)
       built++
     }
     variants.push({ w, src: `${OUT_URL_DIR}/${name}`, bytes: statSync(out).size })
