@@ -3,7 +3,6 @@ import {
   LogOut, RefreshCw, CheckCircle2, XCircle, ExternalLink,
   Search, Users, Clock, CheckCheck, ShieldAlert, BookOpen, Trophy, Trash2, Download, Pencil, Medal, ShoppingBag, Ticket, UserCheck, Gift, Shirt,
 } from 'lucide-react'
-import MovieNightAdminTab from './admin/MovieNightAdminTab'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Config
@@ -1516,7 +1515,6 @@ function Dashboard({ onLogout }) {
               { key: 'merch',         label: 'Merch',        icon: ShoppingBag },
               { key: 'jersey',        label: 'Jersey',       icon: Shirt       },
               { key: 'attendance',    label: 'Attendance',   icon: Ticket      },
-              { key: 'movie-night',   label: 'Movie Night',  icon: Ticket      },
             ].map(({ key, label, icon: Icon }) => (
               <button key={key} onClick={() => switchTab(key)}
                 className={`flex items-center gap-2 text-xs sm:text-sm font-bold px-3 sm:px-4 py-3 border-b-2 transition -mb-px whitespace-nowrap shrink-0 ${
@@ -1539,7 +1537,6 @@ function Dashboard({ onLogout }) {
         {tab === 'merch'         && <MerchOrdersTab />}
         {tab === 'jersey'        && <JerseyOrdersTab />}
         {tab === 'attendance'    && <AttendanceAdminTab />}
-        {tab === 'movie-night'   && <MovieNightAdminTab request={authFetch} />}
       </div>
     </div>
   )
