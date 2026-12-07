@@ -361,6 +361,58 @@
       }
     ]
   },
+  "/images/newsletters/NAMSSN VOL 03, No. 07, Page 01(1080x1538.33)_DEC_07_2026_FRONT.png": {
+    "width": 1620,
+    "height": 2308,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-01-1080x1538-33-dec-07-2026-front-480.webp"
+      },
+      {
+        "w": 828,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-01-1080x1538-33-dec-07-2026-front-828.webp"
+      },
+      {
+        "w": 1080,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-01-1080x1538-33-dec-07-2026-front-1080.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-01-1080x1538-33-dec-07-2026-front-1600.webp"
+      },
+      {
+        "w": 1620,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-01-1080x1538-33-dec-07-2026-front-1620.webp"
+      }
+    ]
+  },
+  "/images/newsletters/NAMSSN VOL 03, No. 07, Page 02(1080x1490)_DEC_07_2026_BACK.png": {
+    "width": 1620,
+    "height": 2235,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-02-1080x1490-dec-07-2026-back-480.webp"
+      },
+      {
+        "w": 828,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-02-1080x1490-dec-07-2026-back-828.webp"
+      },
+      {
+        "w": 1080,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-02-1080x1490-dec-07-2026-back-1080.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-02-1080x1490-dec-07-2026-back-1600.webp"
+      },
+      {
+        "w": 1620,
+        "src": "/images/newsletters/optimized/namssn-vol-03-no-07-page-02-1080x1490-dec-07-2026-back-1620.webp"
+      }
+    ]
+  },
   "/images/newsletters/NAMSSN_VOL03_No05_Page02_2026-11-23.png": {
     "width": 2160,
     "height": 3560,
