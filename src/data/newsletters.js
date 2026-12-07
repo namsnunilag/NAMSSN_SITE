@@ -87,6 +87,18 @@ export const archivedNewsletters = [
 
 export const newsletters = [
   {
+    id: 7,
+    title: 'Course Registration Deadlines Extended',
+    week: 'Vol 3, No. 7',
+    date: 'December 7, 2026',
+    images: [
+      '/images/newsletters/NAMSSN VOL 03, No. 07, Page 01(1080x1538.33)_DEC_07_2026_FRONT.png',
+      '/images/newsletters/NAMSSN VOL 03, No. 07, Page 02(1080x1490)_DEC_07_2026_BACK.png',
+    ],
+    imagePosition: 'center 25%',
+    description: 'UNILAG extends the deadlines for school fees payment, course registration and course editing, plus free CCTV and access control training from Hikvision x AI UniPod UNILAG, why being wrong helps you learn, Google’s Pillowfort AI game builder, and the Fun Corner.',
+  },
+  {
     id: 6,
     title: 'Show Your NAMSSN Pride!',
     week: 'Vol 3, No. 6',
